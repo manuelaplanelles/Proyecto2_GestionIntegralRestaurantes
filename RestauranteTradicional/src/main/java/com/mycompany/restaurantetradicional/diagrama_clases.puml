@@ -1,0 +1,48 @@
+@startuml
+' Diagrama de clases · Restaurante Tradicional (Modalidad A)
+
+abstract class Restaurante {
+    # String nombre
+    # String direccion
+    # int capacidadMaxima
+    # double caja
+    - {static} int totalRestaurantes
+    + Restaurante(String nombre, String direccion, int capacidadMaxima)
+    + String getNombre()
+    + double getCaja()
+    + {static} int getTotalRestaurantes()
+    # void registrarIngreso(double importe)
+    + void mostrarInformacion()
+    + {abstract} boolean gestionarPedido(int identificador, double importe)
+    + {abstract} double calcularIngresos()
+    + {abstract} void mostrarEstado()
+}
+
+class RestauranteTradicional {
+    - int[] mesas
+    - boolean[] mesaFacturada
+    - int aforoOcupado
+    + RestauranteTradicional(String nombre, String direccion, int capacidadMaxima, int numMesas)
+    + int registrarMesa(int personas)
+    + boolean liberarMesa(int mesa)
+    + int consultarMesasDisponibles()
+    + int consultarAforoDisponible()
+    + String errorFacturacion(int mesa)
+    + String errorLiberar(int mesa)
+    + boolean gestionarPedido(int identificador, double importe)
+    + double calcularIngresos()
+    + void mostrarEstado()
+    + void mostrarInformacion()
+}
+
+class AppRestaurante {
+    + {static} void main(String[] args)
+}
+
+' Herencia: RestauranteTradicional es un Restaurante
+Restaurante <|-- RestauranteTradicional
+
+' Dependencias: el Main crea la hija y la usa también como padre (polimorfismo)
+AppRestaurante ..> RestauranteTradicional : crea y usa
+AppRestaurante ..> Restaurante : usa (polimorfismo)
+@enduml
