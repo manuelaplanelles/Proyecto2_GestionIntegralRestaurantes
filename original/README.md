@@ -5,4 +5,4 @@ Código de la fase I tal como se entregó, sin cambios. Sirve para comparar los 
 - `RestauranteTradicional`: Manuela Planelles (modalidad A, con mesas).
 - `RestauranteInOut`: Zakare Karapetyan Abrahamyan (modalidad B, pedidos para llevar).
 
-El proyecto unido va fuera de esta carpeta.
+El proyecto unido está en la carpeta `GestionIntegralRestaurante`.

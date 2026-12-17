@@ -1,0 +1,98 @@
+@startuml
+!pragma layout smetana
+skinparam dpi 200
+skinparam classAttributeIconSize 0
+hide empty members
+
+abstract class Restaurante {
+  # id : int
+  # nombre : String
+  # direccion : String
+  # capacidadMaxima : int
+  # caja : double
+  - {static} totalRestaurantes : int
+  + Restaurante(id : int, nombre : String, direccion : String, capacidadMaxima : int)
+  + getId() : int
+  + getNombre() : String
+  + getCaja() : double
+  + {static} getTotalRestaurantes() : int
+  # registrarIngreso(importe : double) : void
+  + mostrarInformacion() : void
+  + {abstract} gestionarPedido(identificador : int, importe : double) : boolean
+  + {abstract} calcularIngresos() : double
+  + {abstract} mostrarEstado() : void
+}
+
+class RestauranteTradicional {
+  - mesas : int[]
+  - mesaFacturada : boolean[]
+  - aforoOcupado : int
+  + RestauranteTradicional(id : int, nombre : String, direccion : String, capacidadMaxima : int, numMesas : int)
+  + registrarMesa(personas : int) : int
+  + liberarMesa(mesa : int) : boolean
+  + errorLiberar(mesa : int) : String
+  + consultarMesasDisponibles() : int
+  + consultarAforoDisponible() : int
+  + errorFacturacion(mesa : int) : String
+  + gestionarPedido(identificador : int, importe : double) : boolean
+  + calcularIngresos() : double
+  + mostrarEstado() : void
+  + mostrarInformacion() : void
+}
+
+class RestauranteInOut {
+  - pedidos : ArrayList<Pedido>
+  + RestauranteInOut(id : int, nombre : String, direccion : String, capacidadMaxima : int)
+  + registrarPedido(id : int, importe : double) : boolean
+  + cambiarEstado(id : int, nuevoEstado : String) : void
+  + verPendientes() : void
+  + gestionarPedido(id : int, importe : double) : boolean
+  + calcularIngresos() : double
+  + mostrarEstado() : void
+  + mostrarInformacion() : void
+}
+
+class Pedido {
+  - id : int
+  - importe : double
+  - estado : String
+  + Pedido(id : int, importe : double)
+  + getId() : int
+  + getImporte() : double
+  + getEstado() : String
+  + setEstado(estado : String) : void
+  + toString() : String
+}
+
+class Management {
+  - restaurantes : ArrayList<Restaurante>
+  + Management()
+  + registrar(r : Restaurante) : boolean
+  + listar() : void
+  + buscar(id : int) : Restaurante
+  + eliminar(id : int) : boolean
+  + contar() : int
+  + recaudacionTotal() : double
+  + recaudacionMedia() : double
+  + mayorRecaudacion() : Restaurante
+  + resumenEconomico() : void
+  + estadisticas() : void
+}
+
+class Main {
+  + {static} main(args : String[]) : void
+  - {static} registrarRestaurante(teclado : Scanner, gestion : Management) : void
+  - {static} gestionarEstablecimiento(teclado : Scanner, r : Restaurante) : void
+  - {static} operacionTradicional(teclado : Scanner, t : RestauranteTradicional, opcion : int) : void
+  - {static} operacionInOut(teclado : Scanner, io : RestauranteInOut, opcion : int) : void
+  - {static} leerEntero(teclado : Scanner, mensaje : String) : int
+  - {static} leerDouble(teclado : Scanner, mensaje : String) : double
+  - {static} leerTexto(teclado : Scanner, mensaje : String) : String
+}
+
+Main ..> Management : usa
+Management o-- "0..*" Restaurante : gestiona
+Restaurante <|-- RestauranteTradicional
+Restaurante <|-- RestauranteInOut
+RestauranteInOut *-- "0..*" Pedido : crea
+@enduml
